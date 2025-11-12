@@ -1,0 +1,22 @@
+name: 'ae_starter'
+version: '1.0'
+config-version: 2
+
+profile: 'ae_starter'
+
+model-paths: ['models']
+macro-paths: ['macros']
+seed-paths: ['../data/raw']
+test-paths: ['tests']
+
+models:
+  ae_starter:
+    +materialized: view
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags: ['marts']

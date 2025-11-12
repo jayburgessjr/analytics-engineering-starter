@@ -1,0 +1,12 @@
+{
+  "name": "ecommerce",
+  "sourceType": "shopify",
+  "destinationType": "bigquery",
+  "streams": [
+    "orders",
+    "customers",
+    "products"
+  ],
+  "scheduleType": "cron",
+  "cronExpression": "0 2 * * *"
+}

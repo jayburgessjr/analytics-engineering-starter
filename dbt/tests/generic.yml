@@ -1,0 +1,6 @@
+version: 2
+tests:
+  - name: assert_positive_amounts
+    test: |
+      with t as (select * from {{ ref('fct_orders') }})
+      select * from t where amount < 0

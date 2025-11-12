@@ -1,0 +1,4 @@
+order_id,customer_id,order_date,status,amount
+1,101,2025-05-01,shipped,120.5
+2,102,2025-05-02,pending,75.0
+3,101,2025-05-03,shipped,230.0

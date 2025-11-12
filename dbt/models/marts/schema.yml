@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension with SCD Type 1 attributes."
+    columns:
+      - name: customer_sk
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null, unique]
+  - name: fct_orders
+    description: "Fact table of orders with amounts and statuses."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: amount
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
